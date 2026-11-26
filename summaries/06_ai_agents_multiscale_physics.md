@@ -1,6 +1,6 @@
 # AI Agents for Multi-Scale Physics: ArgoLOOM, MCP Servers, and the Quarks2Cosmos Pipeline
 
-**Last updated:** 2026-11-12
+**Last updated:** 2026-11-26
 
 ## 1. The Vision
 
@@ -36,6 +36,24 @@ The fundamental physics landscape spans scales from femtometers (nuclear/particl
 | **lattice-mcp-server** | 8002 | Lattice QCD | HEP-KE |
 | **bbn-mcp-server** | 8003 | Big Bang Nucleosynthesis | nesar |
 | **multiagent-client-demo** | — | Multi-agent client | HEP-KE |
+| **sterile-nu-bbn-server** | — | Sterile-ν × BBN bridge | nesar-ai-assistant |
+| **inelastic-dm-server** | — | Relic abundance ↔ inelastic DD | nesar-ai-assistant |
+| **lz-dark-sector-bridge** | — | LZ 248 keV event theory bridge | nesar-ai-assistant |
+| **hydroemu-mcp-server** | — | Hydro-cosmology emulator (cosmohydro_emu, 14 stats) | nesar-ai-assistant |
+
+### 2.2.1 NEW (2026-11-26): Observational-Data MCP Server Family
+
+A parallel, fast-growing family of **observational cosmology data servers** launched under nesar-ai-assistant (created 2026-11-04, standardized README/architecture pass 2026-11-25), built on a shared `mcp-server-toolkit` scaffold (ArtifactResult + tool discovery + CLI + publish_outputs, extracted from the spectra-mcp-server pattern):
+
+| Server | Surveys / Data | Tools |
+|---|---|---|
+| **clusters-mcp-server** | Planck PSZ2, SPT-SZ/SPTpol/ECS/3G, ACT DR6, eROSITA eRASS1, DES Y6 WaZP | 22 (catalog + selection function + WL mass fitting) |
+| **weak-lensing-mcp-server** | DES Y6 chains, shear correlation (CAMB halofit + Limber), B-mode null tests | — |
+| **cmb-data-mcp-server** | CMB chains/power spectra | — |
+| **galaxy-surveys-mcp-server** | BAO ladder (DESI DR2, DES Y6, eBOSS), n(z) (Euclid DR1), fσ8, SFMS | — |
+| **sn-mcp-server** | SALT2 standardization, SN Hubble diagram, SN 2011fe light curve | — |
+
+All five use a standardized "data kind" taxonomy (catalog / summary_statistic / published_result / meta / dispatch) and report bundled-vs-download-vs-query access tiers explicitly in their READMEs — a cleaner provenance convention than our theory-side servers currently use. **Integration opportunity**: our BBN/sterile-ν/MG/DM theory servers could consume this family's published chains directly (e.g. `mg_bbn_constraints` cross-checked against `cmb-data-mcp-server`'s DESI DR2+CMB chains) instead of hand-copied literature numbers — closing the loop between our theory tools and real released data products.
 
 **Design pattern** (from spectra-mcp-server):
 - Every tool returns `{status, files, message, metadata}` (ArtifactResult)
@@ -122,4 +140,6 @@ Based on scientific impact, tool maturity, and publication potential:
 - **NEW (2026-11-05):** FrontierPhysics, arXiv:2611.06910 — 56-task, 42-physicist, 9-domain end-to-end benchmark (lit review → plan → execute → manuscript), scored with deterministic verifiers + expert rubrics. **Across 22 models / 26 configs, best configuration passes only 46/168 rollouts (~27%)**; main failure mode is "insufficiently rigorous reasoning and limited expert intuition," not knowledge/execution gaps. Strongest quantitative confirmation yet of the PhysClosureBench/Wellocate theme — third such end-to-end-closure benchmark tracked in 4 weeks. Consider benchmarking our own `hep-genesis-alpha-test` bug log against its 20-criterion Atomic Score rubric.
 - **NEW (2026-11-05):** Towards AI-Agent-Accelerated Research in HEP: MC Case Study, arXiv:2611.03373 (v2) — LLM agent reproduces a published CEPC Bell-observable analysis under human supervision; value found in faster *scientific iteration* (workflow planning, anomaly diagnosis) rather than faster code generation. Proposes correctness/intervention/researcher-time metrics — directly comparable to our harness-bug tracking framing.
 - **NEW (2026-11-05):** instrMCP + q-devBench, arXiv:2610.41717 — New MCP server connecting AI agents to real lab instruments (QCoDeS/QMeasure/JupyterLab) for table-top condensed-matter experiments, with an accompanying live-hardware-control benchmark. **Second MCP-for-hardware-control paper in a month** (after ARTIQ trapped-ion MCP, 2026-10-08) — now a recognizable sub-trend of "MCP enters the lab," distinct from our compute/simulation-focused server stack but worth a watch-item.
+- **NEW (2026-11-26):** Han, Uzuoka & Ueda, "Connecting AI Agents to Live Discrete Element Simulations via the Model Context Protocol", arXiv:2611.33926 (2026-11-25) — Open-source `itasca-mcp` (PFC/FLAC/3DEC/MPoint/MassFlow) + `yade-mcp` let an agent read/modify/stop a *running* simulation while a human modeler works at the same console, with the agent noticing the human's live actions. Blind benchmark: 20/21 sessions across 7 LLMs converged a triaxial-sand calibration to the same admissible parameter region unsupervised. **New architecture pattern worth comparing against our dispatch-branch convention** (export_dispatch_pack/set_dispatch/auth_status) — their "submit long job, poll/read/modify/stop while it computes" tool set is a more interactive variant of our submit-and-poll dispatch pattern, relevant if any Q2C MCP tool needs to steer a long-running N-body/MCMC job rather than just launch-and-wait.
+- **NEW (2026-11-26):** "From FAIR to AWARE: Data Readiness for Agentic AI in the Earth Sciences", arXiv:2611.25209 (2026-11-18) — Proposes AWARE (Actionable, Well-described, Auditable, Recipe-equipped, Epistemically labelled) as an agent-specific extension of FAIR, arguing FAIR-compliant data can still silently mislead an autonomous agent lacking a domain expert's judgement. Useful design checklist for our observational-data MCP family (§2.2.1): "Epistemically labelled" maps onto our ArtifactResult provenance metadata, but "Recipe-equipped" (does data ship with a worked, agent-followable analysis recipe?) is worth auditing — our `skills/` directories partially cover this but not systematically per-dataset.
 - **NEW (2026-11-12):** DarkMatterFM-Registry, arXiv:2611.08583 (Zelko, Bovy, Koblischke; NeurIPS ML4PS 2026) — LLM pipeline extracts 6,145 structured, schema-validated dark-matter model cards from arXiv full texts (97.8% schema-pass, 81% LLM-judged-correct, 0% hallucinated in audit sample), enriches ~2,000 top-priority cards with observables/constraints/theory-to-observable routes, and derives a 25-project community infrastructure roadmap. **Their headline finding — the bottleneck for most high-priority DM models is missing shared infrastructure (general relic-abundance solvers, non-cold Boltzmann-code framework, reusable indirect-detection likelihoods, non-cold-DM Lyman-α likelihood), not missing theory — is close to a direct validation of our MCP-server strategy** of wrapping existing solvers as reusable, composable tools. Registry is public (https://ioanazelko.github.io/darkmatterfm-registry/) and worth mining as a structured source for `lz-dark-sector-bridge`/`inelastic-dm-server` model metadata, or citing as independent evidence for our architectural approach.

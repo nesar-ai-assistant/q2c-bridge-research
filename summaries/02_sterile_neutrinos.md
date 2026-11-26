@@ -1,6 +1,6 @@
 # Sterile Neutrinos: The Particle↔Cosmology Bridge
 
-**Last updated:** 2026-11-05
+**Last updated:** 2026-11-26
 
 ## 1. The Science
 
@@ -125,4 +125,7 @@ The ArgoLOOM paper (arXiv:2510.02426) explicitly uses sterile neutrinos as the B
 - Chun, Kadota, Yun, "Self-Interacting Sterile Neutrino CDM: Resonant Production", arXiv:2609.04650
 - Kashyap & Pandey, "Partially Thermalized eV-Scale Sterile Neutrinos in Dynamical Dark Energy and Non-Flat Cosmologies", arXiv:2610.10585 (2026-10-24)
 - Bustamante & Liu, "Constraining tau-sterile neutrino mixing with high-energy astrophysical neutrinos", arXiv:2611.05170 (2026-11-05) — IceCube flavor-composition probe of |U_τ4|², the least-constrained mixing angle; current bound 0.88 (90% CL), projected 0.12–0.14 by 2050 with IceCube-Gen2/HUNT. Complementary cosmological-distance-oscillation channel vs. our server's terrestrial/BBN focus.
+- **NEW (2026-11-26):** Liu, Seong, Sun & Yun, "TeV Gamma-Ray Transparency Bounds on Neutrinos and Axions", arXiv:2611.32905 (2026-11-25) — Combines LHAASO GRB 221009A spectrum with STeVECat EBL reconstruction to set new bounds on radiatively decaying sterile neutrinos, parameterized by the subdominant sterile fraction f_sterile=ρ_sterile/ρ_DM at recombination (10⁻²,10⁻⁴,10⁻⁶). Sensitive even to populations far below 1% of total DM, because decay photons accumulate over cosmological time. **New, X-ray-independent constraint axis** — `predict_sterile_nu_xray_line`-style tools should add a "TeV-transparency" exclusion curve alongside existing X-ray/NuSTAR/INTEGRAL lines.
+- **NEW (2026-11-26):** Bertuzzo, Frigerio & Urrea, "Light on GeV-scale seesaw", arXiv:2611.30780 (2026-11-23) — Shows transition-dipole-coupled GeV-scale sterile neutrinos (N₁,N₂, required by oscillation data to number ≥2) open charged-lepton-pair decay channels from an off-shell photon, testable at T2K ND (m_N≲500 MeV) and SHiP (m_N≲5 GeV), giving a direct test of the minimal seesaw mechanism rather than just an EFT-level mixing bound.
+- **NEW (2026-11-26):** Ondro & Samaras, "The formation of the first cosmic structures in hybrid Milgromian cosmology", arXiv:2611.03770 (MNRAS, accepted) — Combines an ~11 eV sterile neutrino (fitting the Planck third CMB peak as HDM) with MOND gravitational dynamics on an FLRW background; RAMSES+Phantom-of-RAMSES hydro sims show the hybrid νHDM+MOND model exceeds ΛCDM's late-time P(k) on all collapsing scales. Unusual sterile-ν↔modified-gravity cross-bridge paper — tag in both this file and `03_modified_gravity_dark_energy.md`.
 - Pierre Auger Collaboration, "A search for sterile neutrinos at ultrahigh energies at the Pierre Auger Observatory", arXiv:2611.06284 (2026-11-05) — MeV–100 MeV Earth-skimming τ-lepton search; also derives superheavy-DM-decay-sourced sterile-ν constraints. Different mass regime than our keV–MeV server default grid.

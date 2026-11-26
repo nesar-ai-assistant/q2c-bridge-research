@@ -1,6 +1,6 @@
 # Dark Matter Cross-Scale: From Particle Interactions to Cosmic Structure
 
-**Last updated:** 2026-10-24
+**Last updated:** 2026-11-26
 
 ## 1. The Science
 
@@ -141,3 +141,5 @@ Three more mechanisms added to the LZ 248 keV interpretation cluster this cycle:
 - "Signature of GW from the Hidden Sector in light of the Recent LZ Event", arXiv:2610.18234 (2026-10-24)
 - "Testing the inelastic dark matter interpretation of the LZ event with heavy-element experiments" (halo velocity-tail sensitivity), arXiv:2610.21041 (2026-10-24)
 - "Detectable Dark Matter Freeze-in via Low Reheating", arXiv:2610.29543 (2026-10-24)
+- **NEW (2026-11-26):** Arcadi, Benaco, Di Mauro, Nurmi, Tuominen, "Higgs-portal dark matter beyond kinetic equilibrium", arXiv:2611.28230 (2026-11-20) — Solves the full momentum-dependent Boltzmann equation (rather than the standard momentum-averaged treatment) for scalar/vector/fermion Higgs-portal DM near resonance; finds the standard approximation underestimates relic abundance by up to 10× (pseudoscalar fermionic case) or 2× (scalar/vector), and that the full treatment *strengthens* direct-detection constraints. **Action item**: audit whether `inelastic-dm-server`'s `compute_relic_density` uses momentum-averaged or full Boltzmann solving near resonance — if averaged, document the known bias.
+- **NEW (2026-11-26):** Yu & Feng, "Probing Dark Matter via the Migdal Effect in LUX-ZEPLIN Data", arXiv:2611.09106 (2026-11-06) — New LZ 4.2 tonne-year Migdal-effect projected sensitivity for sub-GeV DM (350 MeV–10 GeV): σ_SI limits 6.5×10⁻³⁷–9.6×10⁻⁴² cm², with coupling constraint α≈10⁻¹² for light-mediator models — stronger than or comparable to kaon-decay/stellar-cooling/SN1987A bounds. New LZ-derived exclusion curve to cross-check in `lz-dark-sector-bridge`.

@@ -1,6 +1,6 @@
 # Modified Gravity & Dark Energy: Bridging Fundamental Theory and Large-Scale Structure
 
-**Last updated:** 2026-11-05
+**Last updated:** 2026-11-26
 
 ## 1. The Science
 
@@ -58,6 +58,22 @@ Multiple independent groups are now proposing single mechanisms that simultaneou
 
 **Implication for MCP server**: a dedicated `compare_unification_models(anomaly_set)` tool that scores each of these frameworks against the same DESI DR2 + CMB + SN dataset would be a high-value, differentiated addition — no single existing tool currently performs this comparison.
 
+**NEW (2026-11-26):** Coupled quintessence with exponential mass coupling (arXiv:2611.14584) joins this unification trend: m_c(φ)∝e^(−βφ/M_Pl) relaxes the DESI neutrino-mass tension to be consistent with oscillation-experiment lower bounds at 2σ (normal ordering) *without* phantom-divide crossing, and does so more effectively than competing interacting-DE models that instead favor unphysical negative Σmν. Add to the unification table above as a sixth row (Mechanism: coupled quintessence / exponential DM-φ coupling; Anomalies addressed: sub-minimum Σmν, without needing phantom crossing).
+
+### 2.6 Flagship Emulator Integration Target: CubicGalileonEmu (NEW 2026-11-26)
+
+**arXiv:2611.18211** "Cubic Galileon Gravity on Nonlinear Scales with Hi-COLA for LSST Year 1" (Zanoletti, Sen Gupta, **Ramachandra**, Baker, Fiorini, Heitmann, Jones, Leonard, Li, Šarčević — LSST DESC) presents a GPR emulator for the 3D nonlinear matter power spectrum boost in Cubic Galileon gravity, trained on Hi-COLA simulations:
+- 5-parameter LHS: Ω_m0, n_s, A_s, h, f_φ (the Horndeski background/growth/lensing parameter)
+- ≲2% accuracy vs Hi-COLA at fiducial cosmology, ≲5% vs full N-body EFT-RAMSES
+- Validated for unbiased LSST Y1 3×2pt (weak lensing + galaxy clustering) parameter inference under conservative baryon scale cuts
+- **Public code**: `CubicGalileonEmu` (github.com/LSSTDESC/CubicGalileonEmu, gallery at nesar.github.io/CubicGalileonEmu/), forecast pipeline `CarolaZano/CubicGalileon_Forecasts` (built on CCL + DESC_SRD covariances)
+
+Since Nesar is a co-author and the code is already public with a working gallery, **this should be the flagship first tool wrapped by `modified-gravity-mcp-server`** — much lower integration friction than FREmu/e-MANTIS/MG-NECOLA, and it fills exactly the gap the paper itself identifies: existing nonlinear MG emulators (Hu-Sawicki f(R), nDGP) conventionally fix the background to ΛCDM, while Cubic Galileon modifies background+growth+lensing jointly with a single extra parameter f_φ.
+
+### 2.7 μ(a)/Σ(a) Reconstruction from Combined Data (NEW 2026-11-26)
+
+**arXiv:2611.18558** (Gallavotti & Silvestri) performs a joint non-parametric reconstruction of effective dark energy density Ω_X(a) and gravitational response functions μ(a), Σ(a) from CMB + DESI DR2 BAO + Pantheon+ + DES Y3 6×2pt, with and without a theory-motivated correlation prior from stable Horndeski models. Finds a persistent Ω_X maximum at z≈0.5–0.7 (phantom-divide crossing) already present in CMB+BAO alone and robust to allowing clustering/lensing modifications; μ, Σ show weaker but suggestive enhancements over the same redshift range, while LSS data alone favors reduced lensing response Σ<1. Interpreted via Generalized Brans-Dicke theories. Good template for a `reconstruct_mu_sigma(dataset_combo)` tool — nonparametric reconstruction as an alternative/complement to the parametric `compare_unification_models` concept above.
+
 ## 3. Existing Computational Tools
 
 ### Linear Boltzmann Solvers (Modified Gravity)
@@ -97,6 +113,7 @@ Multiple independent groups are now proposing single mechanisms that simultaneou
 | **EuclidEmulator2** | 8-param (w₀, wₐ, mν) | P(k) | Percent-level |
 | **CosmoPower** | Various | CMB + P(k) (neural net) | Fast, differentiable |
 | **OLÉ** | Any (online learning) | Any observable | 30-350× speedup, auto-adapts |
+| **CubicGalileonEmu** (NEW, arXiv:2611.18211, 2026-11-13) | 5-param (Ω_m0, n_s, A_s, h, f_φ) | Cubic Galileon nonlinear P(k) boost | ≲2% vs Hi-COLA, ≲5% vs EFT-RAMSES; public (LSSTDESC/CubicGalileonEmu), Nesar co-authored — **flagship integration target** |
 
 ### Inference Frameworks
 
@@ -151,3 +168,6 @@ CMB-MCP (CLASS) ←→ MG-MCP (hi_class) ←→ BBN-MCP (PRyMordial)
 - Song, Icaza-Lizaola, Oh, Zheng, "Model-independent parameters from DESI DR1 LRG2 with an explicitly varying power-spectrum shape" (GP emulator for shape-marginalized AP+fσ8), arXiv:2610.21235 (2026-10-24)
 - "Horndeski Gravity as an Effective Dark Energy Fluid in Cosmological N-body Simulations" (CONCEPT + mochi_CLASS), arXiv:2611.06330 (2026-11-05)
 - "Mercury (Hg): a relativistic N-body simulation for Horndeski gravity", arXiv:2611.03637 (2026-11-05)
+- Zanoletti, Sen Gupta, Ramachandra, Baker, Fiorini, Heitmann, Jones, Leonard, Li, Šarčević (LSST DESC), "Cubic Galileon Gravity on Nonlinear Scales with Hi-COLA for LSST Year 1", arXiv:2611.18211 (2026-11-13) — CubicGalileonEmu
+- "A Positive Turn: Coupled Quintessence and Cosmological Neutrino Masses", arXiv:2611.14584 (2026-11-10)
+- Gallavotti & Silvestri, "Reconstruction of Dynamical Dark Energy and Gravity from latest cosmological data", arXiv:2611.18558 (2026-11-13)
