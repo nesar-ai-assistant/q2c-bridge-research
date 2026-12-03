@@ -1,6 +1,6 @@
 # AI Agents for Multi-Scale Physics: ArgoLOOM, MCP Servers, and the Quarks2Cosmos Pipeline
 
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-03
 
 ## 1. The Vision
 
@@ -27,38 +27,48 @@ The fundamental physics landscape spans scales from femtometers (nuclear/particl
 - No MCP protocol — custom tool-calling scheme
 - Limited to CLASS + MG5 (no BBN, no emulators, no N-body)
 
-### 2.2 HEP-KE MCP Server Ecosystem
+### 2.2 HEP-KE MCP Server Ecosystem — REORGANIZED (2026-11-30 → 2026-12-01)
 
-| Server | Port | Domain | Tools |
+**MAJOR INFRASTRUCTURE EVENT:** The entire server fleet below was renamed and (mostly) relocated into the `HEP-KE` GitHub org this cycle, under a new shared standard, machine-readable catalog, and public install site: **https://hep-ke.github.io/hep-servers/** ("HEP-KE Agent Ecosystem"), generated from `HEP-KE/hep-servers`'s `catalog.json`. Current canonical table (supersedes the pre-reorg table this file carried through 2026-11-26):
+
+| Server (current canonical name) | Repo | Tags | HPC |
 |---|---|---|---|
-| **spectra-mcp-server** | 8000 | Spectroscopy / stellar | HEP-KE |
-| **gaia-mcp-server** | 8001 | Astrometry / Gaia data | HEP-KE |
-| **lattice-mcp-server** | 8002 | Lattice QCD | HEP-KE |
-| **bbn-mcp-server** | 8003 | Big Bang Nucleosynthesis | nesar |
-| **multiagent-client-demo** | — | Multi-agent client | HEP-KE |
-| **sterile-nu-bbn-server** | — | Sterile-ν × BBN bridge | nesar-ai-assistant |
-| **inelastic-dm-server** | — | Relic abundance ↔ inelastic DD | nesar-ai-assistant |
-| **lz-dark-sector-bridge** | — | LZ 248 keV event theory bridge | nesar-ai-assistant |
-| **hydroemu-mcp-server** | — | Hydro-cosmology emulator (cosmohydro_emu, 14 stats) | nesar-ai-assistant |
+| DESC Cosmology MCP Server | HEP-KE/desc_mcp_server | analysis, cosmology | yes |
+| Cosmic Emulator MCP Server *(was hydroemu-mcp-server)* | HEP-KE/cosmo-emulator-server | analysis, cosmology | yes |
+| Spectra / Power-Spectrum MCP Server *(was spectra-mcp-server)* | HEP-KE/power-spectrum-server | analysis, cosmology | yes |
+| Gaia MCP Server *(was gaia-mcp-server)* | HEP-KE/gaia-data-server | data, cosmology | yes |
+| Lattice MCP Server *(was lattice-mcp-server)* | nesar/lattice-qcd-server | analysis, nuclear-physics | no |
+| BBN MCP Server *(was bbn-mcp-server)* | nesar/bbn-server | analysis, trial, cosmology, nuclear-physics | yes |
+| sterile-nu-bbn-server | nesar/sterile-nu-bbn-server | analysis, trial, particle-physics, cosmology | yes |
+| inelastic-dm-server | nesar/inelastic-dm-server | analysis, trial, particle-physics | yes |
+| Supernova Cosmology MCP Server *(was sn-mcp-server)* | HEP-KE/supernova-data-server | data, cosmology | yes |
+| Galaxy Surveys (BAO/RSD+SDSS) *(was galaxy-surveys-mcp-server)* | HEP-KE/galaxy-survey-data-server | data, cosmology | yes |
+| CMB Data MCP Server *(was cmb-data-mcp-server)* | HEP-KE/cmb-data-server | data, cosmology | yes |
+| Weak Lensing Surveys MCP Server *(was weak-lensing-mcp-server)* | HEP-KE/weak-lensing-data-server | data, cosmology | yes |
+| Galaxy Cluster Catalogs *(was clusters-mcp-server)* | HEP-KE/galaxy-cluster-data-server | data, cosmology | yes |
+| Science MCP Server (tutorial starter) | HEP-KE/science-starter-server | tutorial | no |
+| Server toolkit *(was mcp-server-toolkit)* | HEP-KE/server-toolkit | tutorial (shared lib) | no |
+| SLD data (hosted endpoint only; maintained externally by scorrodi) | code: HEP-KE/sld-mcp, hosted: sld-nersc.scorrodi.dev/mcp | data, particle-physics | hosted only |
+| OpenCosmo Portal (hosted endpoint only; maintained by michaelbuehlmann) | cosmoexplorer.alcf.anl.gov/mcp | data, cosmology | hosted only |
+| **lz-dark-sector-bridge** | nesar-ai-assistant (not yet migrated into catalog) | — | — |
 
-### 2.2.1 NEW (2026-11-26): Observational-Data MCP Server Family
+Notes:
+- **`sterile-nu-bbn-server` and `inelastic-dm-server` were standardized to the shared HEP-KE layout (v1) but deliberately kept under personal `nesar/`**, not moved into the HEP-KE org — these remain the Q2C-specific theory-bridge servers this repo was built to track.
+- Every server now shares an identical directory layout, `[tool.mcp-server]` config, HPC dispatch tool set (`export_dispatch_pack`/`set_dispatch`/`auth_status`), CI (lint + shared contract test + science tests + live stdio smoke test), and a weekly public-data-download check.
+- `inelastic-dm-server`'s README confirms two packaged Skills are live: `idm-tour` (guided tour of every tool for the 1.1 TeV/350 keV higgsino benchmark) and `lz-event-inelastic-higgsino` (tests the inelastic-WIMP interpretation of the LZ 248 keV event end-to-end: relic mass, δ window, plane scan, signatures, caveats) — the LZ-event workflow is now a reusable, agent-followable recipe rather than ad hoc tool calls.
+- `HEP-KE/hep-servers` ships `_standard/audit.py --write-catalog` and `_standard/sync.py --check --all` as the maintenance commands going forward — **the catalog.json should be the first stop for next week's internal cross-reference section**, rather than polling individual repos' commit histories.
 
-A parallel, fast-growing family of **observational cosmology data servers** launched under nesar-ai-assistant (created 2026-11-04, standardized README/architecture pass 2026-11-25), built on a shared `mcp-server-toolkit` scaffold (ArtifactResult + tool discovery + CLI + publish_outputs, extracted from the spectra-mcp-server pattern):
+### 2.2.1 Observational-Data MCP Server Family (launched 2026-11-04, migrated into HEP-KE 2026-11-30/12-01)
 
-| Server | Surveys / Data | Tools |
-|---|---|---|
-| **clusters-mcp-server** | Planck PSZ2, SPT-SZ/SPTpol/ECS/3G, ACT DR6, eROSITA eRASS1, DES Y6 WaZP | 22 (catalog + selection function + WL mass fitting) |
-| **weak-lensing-mcp-server** | DES Y6 chains, shear correlation (CAMB halofit + Limber), B-mode null tests | — |
-| **cmb-data-mcp-server** | CMB chains/power spectra | — |
-| **galaxy-surveys-mcp-server** | BAO ladder (DESI DR2, DES Y6, eBOSS), n(z) (Euclid DR1), fσ8, SFMS | — |
-| **sn-mcp-server** | SALT2 standardization, SN Hubble diagram, SN 2011fe light curve | — |
+The five-server **observational cosmology data family** first tracked 2026-11-26 (clusters/weak-lensing/cmb-data/galaxy-surveys/sn, all originally under nesar-ai-assistant) has now been absorbed into the HEP-KE reorg above (see table): `clusters-mcp-server`→`galaxy-cluster-data-server`, `weak-lensing-mcp-server`→`weak-lensing-data-server`, `cmb-data-mcp-server`→`cmb-data-server`, `galaxy-surveys-mcp-server`→`galaxy-survey-data-server`, `sn-mcp-server`→`supernova-data-server`. Their shared scaffold (`mcp-server-toolkit`) similarly became `HEP-KE/server-toolkit`.
 
-All five use a standardized "data kind" taxonomy (catalog / summary_statistic / published_result / meta / dispatch) and report bundled-vs-download-vs-query access tiers explicitly in their READMEs — a cleaner provenance convention than our theory-side servers currently use. **Integration opportunity**: our BBN/sterile-ν/MG/DM theory servers could consume this family's published chains directly (e.g. `mg_bbn_constraints` cross-checked against `cmb-data-mcp-server`'s DESI DR2+CMB chains) instead of hand-copied literature numbers — closing the loop between our theory tools and real released data products.
-
-**Design pattern** (from spectra-mcp-server):
+Design pattern retained through the migration (originally from spectra-mcp-server):
 - Every tool returns `{status, files, message, metadata}` (ArtifactResult)
 - Arrays move between tools as **file paths**, never through agent context
 - Streamable HTTP transport (`--transport streamable-http`)
+- "Data kind" taxonomy (catalog / summary_statistic / published_result / meta / dispatch), bundled-vs-download-vs-query access tiers reported explicitly in READMEs
+
+**Integration opportunity (unchanged)**: our BBN/sterile-ν/MG/DM theory servers (still nesar/) could consume this family's published chains directly (e.g. `mg_bbn_constraints` cross-checked against `HEP-KE/cmb-data-server`'s DESI DR2+CMB chains) instead of hand-copied literature numbers.
 
 ### 2.3 Multi-Agent System for Cosmological Parameter Analysis (arXiv:2412.00431)
 - Automated MCMC pipeline with AI agents
@@ -143,3 +153,8 @@ Based on scientific impact, tool maturity, and publication potential:
 - **NEW (2026-11-26):** Han, Uzuoka & Ueda, "Connecting AI Agents to Live Discrete Element Simulations via the Model Context Protocol", arXiv:2611.33926 (2026-11-25) — Open-source `itasca-mcp` (PFC/FLAC/3DEC/MPoint/MassFlow) + `yade-mcp` let an agent read/modify/stop a *running* simulation while a human modeler works at the same console, with the agent noticing the human's live actions. Blind benchmark: 20/21 sessions across 7 LLMs converged a triaxial-sand calibration to the same admissible parameter region unsupervised. **New architecture pattern worth comparing against our dispatch-branch convention** (export_dispatch_pack/set_dispatch/auth_status) — their "submit long job, poll/read/modify/stop while it computes" tool set is a more interactive variant of our submit-and-poll dispatch pattern, relevant if any Q2C MCP tool needs to steer a long-running N-body/MCMC job rather than just launch-and-wait.
 - **NEW (2026-11-26):** "From FAIR to AWARE: Data Readiness for Agentic AI in the Earth Sciences", arXiv:2611.25209 (2026-11-18) — Proposes AWARE (Actionable, Well-described, Auditable, Recipe-equipped, Epistemically labelled) as an agent-specific extension of FAIR, arguing FAIR-compliant data can still silently mislead an autonomous agent lacking a domain expert's judgement. Useful design checklist for our observational-data MCP family (§2.2.1): "Epistemically labelled" maps onto our ArtifactResult provenance metadata, but "Recipe-equipped" (does data ship with a worked, agent-followable analysis recipe?) is worth auditing — our `skills/` directories partially cover this but not systematically per-dataset.
 - **NEW (2026-11-12):** DarkMatterFM-Registry, arXiv:2611.08583 (Zelko, Bovy, Koblischke; NeurIPS ML4PS 2026) — LLM pipeline extracts 6,145 structured, schema-validated dark-matter model cards from arXiv full texts (97.8% schema-pass, 81% LLM-judged-correct, 0% hallucinated in audit sample), enriches ~2,000 top-priority cards with observables/constraints/theory-to-observable routes, and derives a 25-project community infrastructure roadmap. **Their headline finding — the bottleneck for most high-priority DM models is missing shared infrastructure (general relic-abundance solvers, non-cold Boltzmann-code framework, reusable indirect-detection likelihoods, non-cold-DM Lyman-α likelihood), not missing theory — is close to a direct validation of our MCP-server strategy** of wrapping existing solvers as reusable, composable tools. Registry is public (https://ioanazelko.github.io/darkmatterfm-registry/) and worth mining as a structured source for `lz-dark-sector-bridge`/`inelastic-dm-server` model metadata, or citing as independent evidence for our architectural approach.
+- **NEW (2026-12-03):** Chai, Kim, Chatterjee, Rose, Kong et al. (ORNL), "QuakeMind: An MCP-Based Tool Ecosystem for Agent-Orchestrated Seismological Workflows", arXiv:2612.03154 (2026-12-02) — Another domain (seismology) independently converging on our exact architecture: MCP server wrapping an established tool chain (SeisBench, PyOcto, GaMMA, NonLinLoc, SourceSpec, SKHASH, GMProcess, ObsPy, GMT) plus workflow-specific Skills and standardized run directories with full parameter/execution/validation provenance. 24-hour real-data demo: 1.68 GB waveform data from 45 stations, 9,600+ phase picks, 26 candidate events, 15 relocated with diagnostic figures and an HTML report; a follow-up prompt hot-swapped PhaseNet for EQTransformer. **Fifth or sixth domain-specific "MCP + Skills + provenance" paper tracked since September** — strong independent confirmation that the HEP-KE server-family pattern (shared standard, catalog, Skills, provenance) is field-general best practice rather than a cosmology-specific idiosyncrasy.
+- **NEW (2026-12-03):** Ballerio, Candido, Carrazza & Stegeman, "qibocal-mcp: connecting LLM agents to an open-source calibration framework for superconducting qubits", arXiv:2612.01515 (2026-12-01) — MCP server for live quantum-hardware calibration (Qibocal) with a session model that keeps trial runs separate from platform updates: an agent can only commit an "accepted state" to a git branch for human review after inspecting the evidence, though the server enforces neither the inspection nor the review step. Three five-qubit-chip case studies, including the agent autonomously tracing a defect to a neighboring qubit's leaking drive LO. **Directly validates our dispatch-branch convention** (export_dispatch_pack/set_dispatch/auth_status) as a recognized safe-agent-update pattern — propose on a branch, human reviews the diff, then merge — now independently reproduced in a completely different experimental-physics domain.
+- **NEW (2026-12-03):** Unwin, "ADROIT: Agentic Dark matter Reinterpretation and Operator Inference Toolkit", arXiv:2611.38197 (2026-11-27) — See full entry in `04_dark_matter_cross_scale.md`; flagged here too as a second data point (after instrMCP, ARTIQ, qibocal-mcp) of the "agent orchestrates deterministic domain solver, human reviews physics" pattern, this time specifically in dark-matter model-building.
+- **NEW (2026-12-03):** Kyrychenko & Roozenbeek, "ACORN: AI CO-Scientist Reporting Norms", arXiv:2611.39484 (2026-11-29) — Publisher-compliant reporting checklist for AI-agent-assisted research (which agent did what, who decided, how to reproduce), drafted by the agent and approved by the human; released as a living community checklist and as an "agent skill" (https://acorn-checklist.github.io/). Directly applicable template for documenting provenance on any Q2C MCP-server output (BBN scans, sterile-ν exclusion plots, CubicGalileonEmu predictions) that ends up feeding a manuscript or collaboration product.
+- **NEW (2026-12-03):** Xu, Shen, Ou, Xie, Wu et al., "DeltaScience: Benchmarking AI Agents on Real Scientific Problems", arXiv:2611.35868 (v2, 2026-11-26) — New real-science benchmark: 65 private tasks across 7 discipline groups (incl. physics), 11 model+harness configurations, 3,575 total runs. Best configuration (GPT-6.2 Astra + Codex) scores 61.3/100 but pass^5 reliability drops to 49.2% even at the top; task difficulty explains 52.3% of score variance, while **swapping the harness on a fixed model moved the score more than swapping the model** (+11.0 points). Sixth benchmark in this file's running "capability ceiling exists, reliability lags further, harness matters as much as model" thread (PhysClosureBench → Wellocate → FrontierPhysics → DeltaScience).
