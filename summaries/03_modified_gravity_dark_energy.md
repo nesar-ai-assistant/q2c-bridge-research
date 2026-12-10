@@ -1,6 +1,6 @@
 # Modified Gravity & Dark Energy: Bridging Fundamental Theory and Large-Scale Structure
 
-**Last updated:** 2026-11-26
+**Last updated:** 2026-12-10
 
 ## 1. The Science
 
@@ -44,6 +44,10 @@ DESI 2024 BAO data hints at w₀wₐCDM being preferred over ΛCDM at ~3.9σ (wi
 ### 2.4 Dark Energy ↔ Dark Matter
 - Some unified models have DE and DM as aspects of a single field
 - Interacting DE-DM models modify both expansion history and structure growth
+
+**NEW (2026-12-10): Post-DESI field-health tracking**
+- Zhang, "Diagnosing dark energy in the post-DESI era: From effective dynamics to multi-probe consistency tests" (arXiv:2612.04947, Invited Review, *Sci. China-Phys. Mech. Astron.* 69, 120401) — Comprehensive review arguing the field is moving "from parameter fitting toward multi-sector physical diagnosis": DDE, IDE, modified gravity, early-DE, ν-mass, and sound-horizon calibration are framed as a single degenerate diagnostic problem requiring joint multi-probe consistency tests rather than independent fits. Explicitly cites EFTCAMB/hi_class/IDECAMB as the standard Horndeski-EFT/interacting-DE toolchain. **Action item**: cite as the framing reference for this file's introduction; our CubicGalileonEmu-style tools should aim for interoperability with this toolchain's output conventions.
+- "DESI Observationally Compatible String-inspired Gravity" (arXiv:2612.09251, submitted 2026-12-05) — Six Einstein-Gauss-Bonnet (string-inspired) inflationary dark-energy models, viable through inflation and late times, tested against Pantheon+/DESI BAO/H(z)/CMB; late-time dynamics collapse to near-constant scalar field/potential, all six beat ΛCDM on χ² and AIC, and mildly relieve the H0 tension at 1σ. One more entry in the growing "beats ΛCDM on post-DESI AIC" list (now includes CPL w0waCDM, the genetic-algorithm scalar-tensor reconstruction of 2611.34512, and this EGB family) — **tracking recommendation**: maintain a running count/table of independent modified-gravity/DE families claiming post-DESI-DR2 AIC preference over ΛCDM as a field-health metric, updated each cycle.
 
 ### 2.5 The "Single Scalar / Single Geometry Unifies Everything" Trend (NEW 2026-10-24)
 Multiple independent groups are now proposing single mechanisms that simultaneously resolve two or more of the current DESI-era anomalies (phantom-divide crossing, negative/sub-minimum Σmν, H0 tension):
